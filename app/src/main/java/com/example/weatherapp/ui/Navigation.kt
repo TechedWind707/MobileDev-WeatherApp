@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -44,15 +45,16 @@ fun Navigation() {
             TopAppBar(
                 colors = topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
+//                    containerColor = Color(0xFFB3E5FC),
                     titleContentColor = MaterialTheme.colorScheme.primary,
                 ),
                 title = {
                     // Re-render when selectedIndex changes
                     if(selectedIndex == 0){
-                        Text("Current Weather")
+                        Text("Halifax, NS - Current Weather")
                     }
                     else if(selectedIndex == 1){
-                        Text("Forecast")
+                        Text("Halifax, NS - Forecast")
                     }
                 }
             )
