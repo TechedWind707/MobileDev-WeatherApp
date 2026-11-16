@@ -75,19 +75,33 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
-    //Networking
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.gson)
-    implementation(libs.okhttp.logging)
+//    //Networking
+//    implementation(libs.retrofit)
+//    implementation(libs.retrofit.gson)
+//    implementation(libs.okhttp.logging)
+//
+//    //Image
+//    implementation(libs.coil.compose)
+//
+//    //Location
+//    implementation(libs.play.services.location)
+//    implementation(libs.kotlinx.coroutines.play.services)
+//
+//    //ViewModel + Compose state
+//    implementation(libs.androidx.lifecycle.viewmodel.compose)
+//    implementation(libs.androidx.lifecycle.runtime.compose)
 
-    //Image
-    implementation(libs.coil.compose)
 
-    //Location
-    implementation(libs.play.services.location)
-    implementation(libs.kotlinx.coroutines.play.services)
+// Retrofit
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+// Retrofit GSON Converter
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
 
-    //ViewModel + Compose state
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.lifecycle.runtime.compose)
+// Coil (use v3.4.0 for Kotlin compatibility)
+    implementation("io.coil-kt.coil3:coil-compose:3.4.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.4.0")
+
+// Location - new for Sprint 2
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
 }
