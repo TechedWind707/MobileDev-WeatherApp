@@ -25,6 +25,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app){
 
     var error by mutableStateOf<String?>(null)
     private set
+
 //
 //    var savedLocations by mutableStateOf<List<SavedLocations>>(store.load())
 //    private set
