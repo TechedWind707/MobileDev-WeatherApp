@@ -36,7 +36,11 @@ import com.example.weatherapp.WeatherViewModel
 import com.example.weatherapp.location.hasLocationPermission
 import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Place
+import com.example.weatherapp.ui.screens.Locations
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Navigation() {
@@ -79,18 +83,7 @@ fun Navigation() {
 //                    containerColor = Color(0xFFB3E5FC),
                     titleContentColor = MaterialTheme.colorScheme.primary,
                 ),
-//                title = {
-//                    // Re-render when selectedIndex changes
-//                    if(selectedIndex == 0){
-//                        Text("Halifax, NS - Current Weather")
-//                    }
-//                    else if(selectedIndex == 1){
-//                        Text("Halifax, NS - Forecast")
-//                    }
-//                }
-
                 title = {
-                    // YOUR TURN: re-renders automatically when weather changes
                     val place = viewModel.weather?.location
                     val where = place?.let { "${it.name}, ${it.region}" } ?: "Weather"
 
@@ -110,7 +103,7 @@ fun Navigation() {
             ) {
                 NavigationBarItem(
 //                    icon = { Icon(Icons.Filled.Search, contentDescription = "Current Weather") },
-                    icon = { Icon(painterResource(id = R.drawable.clock), contentDescription = "Current Weather", modifier = Modifier.size(24.dp)) },
+                    icon = { Icon(Icons.Filled.AccessTime, contentDescription = "Current Weather") },
                     label = { Text("Current") },
                     selected = selectedIndex == 0,
                     onClick = {
@@ -126,7 +119,7 @@ fun Navigation() {
                 )
                 NavigationBarItem(
 //                    icon = { Icon(Icons.Filled.Favorite, contentDescription = "Forecast") },
-                    icon = { Icon(painterResource(id = R.drawable.calendar), contentDescription = "Forecast",modifier = Modifier.size(24.dp)) },
+                    icon = { Icon(Icons.Filled.DateRange, contentDescription = "Forecast") },
                     label = { Text("Forecast") },
                     selected = selectedIndex == 1,
                     onClick = {
@@ -154,6 +147,11 @@ fun Navigation() {
             composable("forecast") { Forecast(
                 viewModel = viewModel
             ) }
+            composable("locations") {
+                Locations(
+                    viewModel = viewModel,
+                    navController = navController
+                ) }
         }
     }
 }
